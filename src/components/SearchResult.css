@@ -1,0 +1,72 @@
+/* IMPORTANT: make sure there's a dot here */
+.search-result {
+  padding: 10px 20px;
+  position: relative;            /* helps positioning */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* If any ancestor has overflow:hidden, consider removing it or set this to visible */
+  overflow: visible;
+}
+
+.search-result:hover { background-color: #efefef; }
+
+.menu-container {
+  position: relative;
+  display: inline-flex;           
+  align-items: center;
+  /* No bottom padding/margins that create a gap so menu doesn't disapear*/
+}
+
+.menu-icon {
+  display: block;                
+  padding: 6px;               
+  cursor: pointer;
+  font-size: 40px;
+}
+
+/* Dropdown */
+.menu {
+  position: relative; 
+  top: calc(100% - 2px);   
+  left: 0;                 
+  right: auto;             
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  list-style: none;
+  margin: 0;
+  padding: 8px 0;
+  min-width: 150px;
+  z-index: 1000;
+  display: none;
+}
+
+
+/* Invisible “hover bridge” so menu doesn's disapear when hovered */
+.menu::before {
+  content: "";
+  position: absolute;
+  top: -10px;                     
+  left: 0;
+  right: 0;
+  height: 10px;                  
+}
+
+/* Add to faves or Delete from faves menu */
+.menu li {
+  padding: 8px 16px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.menu li:hover { background: #efefef; }
+
+/* Keeps menu open when hovering over the container, icon, or the menu */
+.menu-container:hover .menu,
+.menu:hover,
+.menu-icon:hover + .menu {
+  display: block;
+}
+
+.menu-container, .menu { overflow: visible; }
