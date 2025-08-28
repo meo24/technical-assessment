@@ -1,3 +1,34 @@
+
+.container {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr); /* 7 equal columns */
+  gap: 1rem; /* space between items */
+  padding: 1rem;
+}
+
+.item {
+  background: #f9f9f9;
+  border-radius: 12px;
+  padding: 1rem;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.item img {
+  width: 64px;
+  height: 64px;
+}
+
+.item div {
+  margin: 0.5rem 0;
+  font-size: 0.9rem;
+}
+
+.item div:first-child {
+  font-weight: bold;
+  font-size: 1rem;
+}
+
 .toggle-btn{
   background-color: rgba(255, 255, 255, 0.562);
   border: 1px solid white;
